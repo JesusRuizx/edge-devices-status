@@ -68,11 +68,11 @@ export default function DeviceList({ devices }: { devices: Device[] }) {
   }
 
   const columnHeader = (key: SortKey, label: string) => (
-    <th className="px-4 py-2 text-left text-sm font-medium text-white">
+    <th className="px-4 py-2 text-left text-sm font-medium text-gray-900 dark:text-white">
       <button
         type="button"
         onClick={() => sortColumn(key)}
-        className="inline-flex items-center gap-1 text-white"
+        className="inline-flex items-center gap-1 text-gray-900 dark:text-white"
         aria-label={`Sort by ${label}`}
       >
         {label}
@@ -82,9 +82,9 @@ export default function DeviceList({ devices }: { devices: Device[] }) {
   )
 
   return (
-    <div className="overflow-hidden rounded-md bg-black shadow">
-      <table className="min-w-full divide-y divide-gray-700">
-        <thead className="bg-gray-900">
+    <div className="overflow-hidden rounded-md border border-gray-200 bg-white shadow dark:border-gray-700 dark:bg-gray-800">
+      <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+        <thead className="bg-gray-50 dark:bg-gray-900">
           <tr>
             {columnHeader('serial', 'Serial')}
             {columnHeader('state', 'State')}
@@ -95,30 +95,30 @@ export default function DeviceList({ devices }: { devices: Device[] }) {
             {columnHeader('country', 'Country')}
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-700 bg-black">
+        <tbody className="divide-y divide-gray-200 bg-white dark:divide-gray-700 dark:bg-gray-800">
           {visibleDevices.map((d: Device) => (
-            <tr key={d.serial} className="hover:bg-gray-800">
-              <td className="px-4 py-3 text-sm text-white">{d.serial}</td>
-              <td className="px-4 py-3 text-sm text-white">
+            <tr key={d.serial} className="hover:bg-gray-50 dark:hover:bg-gray-700/50">
+              <td className="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{d.serial}</td>
+              <td className="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">
                 <span className="inline-flex items-center gap-2">
                   <span className={`h-2.5 w-2.5 rounded-full ${getStateDotClass(getState(d))}`} />
                   {getState(d) || '-'}
                 </span>
               </td>
-              <td className="px-4 py-3 text-sm text-white">{d.title || d.name}</td>
-              <td className="px-4 py-3 text-sm text-white">
+              <td className="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{d.title || d.name}</td>
+              <td className="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">
                 {getRdVersion(d) || '-'}
               </td>
-              <td className="px-4 py-3 text-sm text-white">{d.ip || '-'}</td>
-              <td className="px-4 py-3 text-sm text-white">{d.project || d.project_ext_id}</td>
-              <td className="px-4 py-3 text-sm text-white">{d.location?.country_code || '-'}</td>
+              <td className="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{d.ip || '-'}</td>
+              <td className="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{d.project || d.project_ext_id}</td>
+              <td className="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{d.location?.country_code || '-'}</td>
             </tr>
           ))}
         </tbody>
       </table>
       {devices.length > PAGE_SIZE && (
-        <div className="flex items-center justify-between border-t border-gray-700 px-4 py-3 text-white">
-          <span className="text-sm text-white">
+        <div className="flex items-center justify-between border-t border-gray-200 px-4 py-3 dark:border-gray-700">
+          <span className="text-sm text-gray-700 dark:text-gray-200">
             Showing {startIndex + 1}-{Math.min(startIndex + PAGE_SIZE, devices.length)} of {devices.length}
           </span>
           <div className="flex items-center gap-2">
@@ -126,16 +126,16 @@ export default function DeviceList({ devices }: { devices: Device[] }) {
               type="button"
               onClick={() => setPage((currentPage) => currentPage - 1)}
               disabled={page === 1}
-              className="rounded-md border border-gray-600 px-3 py-1 text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-md border border-gray-300 px-3 py-1 text-sm text-gray-800 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-600 dark:text-gray-100 dark:hover:bg-gray-700"
             >
               Previous
             </button>
-            <span className="text-sm text-white">Page {page} of {pageCount}</span>
+            <span className="text-sm text-gray-700 dark:text-gray-200">Page {page} of {pageCount}</span>
             <button
               type="button"
               onClick={() => setPage((currentPage) => currentPage + 1)}
               disabled={page === pageCount}
-              className="rounded-md border border-gray-600 px-3 py-1 text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-md border border-gray-300 px-3 py-1 text-sm text-gray-800 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-600 dark:text-gray-100 dark:hover:bg-gray-700"
             >
               Next
             </button>

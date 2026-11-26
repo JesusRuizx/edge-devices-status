@@ -3,7 +3,9 @@ import path from 'path'
 import type { GetServerSideProps } from 'next'
 import React, { useMemo, useState } from 'react'
 import * as XLSX from 'xlsx'
+import { AppLogo } from '@/components/app-logo'
 import DeviceList from '../components/DeviceList'
+import { ThemeToggle } from '@/components/theme-toggle'
 
 type Device = any
 
@@ -88,23 +90,36 @@ export default function Home({
     })
   }, [devices, query, country, project, state])
 
+  const appTitle =
+    process.env.NEXT_PUBLIC_APP_NAME?.trim() || 'Edge Devices Dashboard'
+
   return (
-    <div className="max-w-6xl mx-auto p-6">
-      <header className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h1 className="text-3xl font-semibold">Edge Devices Dashboard</h1>
-          <p className="text-sm text-white">Overview of devices from the repository references.</p>
+    <div className="mx-auto max-w-6xl p-6">
+      <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-4">
+          <AppLogo size="md" />
+          <div>
+            <h1 className="text-2xl font-semibold text-gray-900 dark:text-white sm:text-3xl">
+              {appTitle}
+            </h1>
+            <p className="text-sm text-gray-600 dark:text-gray-400">
+              Overview of devices from the repository references.
+            </p>
+          </div>
         </div>
-        <a
-          href="/api/auth/logout"
-          className="shrink-0 rounded-md border border-gray-600 px-3 py-2 text-sm text-white hover:bg-gray-800"
-        >
-          Sign out
-        </a>
+        <div className="flex shrink-0 items-center gap-2">
+          <ThemeToggle />
+          <a
+            href="/api/auth/logout"
+            className="rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-800 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-100 dark:hover:bg-gray-800"
+          >
+            Sign out
+          </a>
+        </div>
       </header>
 
       {authError ? (
-        <div className="mb-4 rounded-md border border-red-700 bg-red-950/50 px-4 py-3 text-sm text-red-200">
+        <div className="mb-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-700 dark:bg-red-950/50 dark:text-red-200">
           Sign-in failed: {authError}
         </div>
       ) : null}
@@ -114,22 +129,22 @@ export default function Home({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search serial, name, title, IP, or rig"
-          className="rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-white placeholder-gray-400"
+          className="rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 placeholder-gray-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400"
         />
 
-        <select value={country} onChange={(e) => setCountry(e.target.value)} className="rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-white">
+        <select value={country} onChange={(e) => setCountry(e.target.value)} className="rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100">
           {countries.map((c) => (
             <option key={c} value={c}>{c}</option>
           ))}
         </select>
 
-        <select value={project} onChange={(e) => setProject(e.target.value)} className="rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-white">
+        <select value={project} onChange={(e) => setProject(e.target.value)} className="rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100">
           {projects.map((p) => (
             <option key={p} value={p}>{p}</option>
           ))}
         </select>
 
-        <select value={state} onChange={(e) => setState(e.target.value)} className="rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-white">
+        <select value={state} onChange={(e) => setState(e.target.value)} className="rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100">
           {states.map((s) => (
             <option key={s} value={s}>{s}</option>
           ))}
@@ -262,7 +277,7 @@ export default function Home({
               }
             }}
           />
-          <span className="text-sm text-white">Upload JSON or Excel to replace the references data.</span>
+          <span className="text-sm text-gray-600 dark:text-gray-400">Upload JSON or Excel to replace the references data.</span>
         </label>
       </section>
 

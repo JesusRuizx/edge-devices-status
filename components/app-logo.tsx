@@ -1,4 +1,9 @@
-import { APP_LOGO_ALT, APP_LOGO_SRC } from "@/lib/branding";
+import {
+  APP_LOGO_ALT,
+  APP_LOGO_SRC,
+  APP_LOGO_SRC_DARK,
+} from "@/lib/branding";
+import { twMerge } from "tailwind-merge";
 
 type AppLogoSize = "sm" | "md" | "lg";
 
@@ -7,6 +12,8 @@ type AppLogoProps = {
   width?: number;
   height?: number;
   size?: AppLogoSize;
+  /** When false, always show the positive (blue) logo */
+  themeAware?: boolean;
 };
 
 const LOGO_SIZES: Record<
@@ -23,17 +30,59 @@ export function AppLogo({
   width,
   height,
   size = "md",
+  themeAware = true,
 }: AppLogoProps) {
   const preset = LOGO_SIZES[size];
+  const sizeClass = twMerge(preset.className, className);
+
+  if (!themeAware) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={APP_LOGO_SRC}
+        alt={APP_LOGO_ALT}
+        width={width ?? preset.width}
+        height={height ?? preset.height}
+        className={sizeClass}
+      />
+    );
+  }
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- SVG brand mark scales cleanly via img.
-    <img
-      src={APP_LOGO_SRC}
-      alt={APP_LOGO_ALT}
-      width={width ?? preset.width}
-      height={height ?? preset.height}
-      className={className ?? preset.className}
-    />
+    <span className="inline-flex shrink-0 items-center">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={APP_LOGO_SRC}
+        alt={APP_LOGO_ALT}
+        width={width ?? preset.width}
+        height={height ?? preset.height}
+        className={twMerge(sizeClass, "dark:hidden")}
+      />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={APP_LOGO_SRC_DARK}
+        alt={APP_LOGO_ALT}
+        width={width ?? preset.width}
+        height={height ?? preset.height}
+        className={twMerge(sizeClass, "hidden dark:inline-block")}
+      />
+    </span>
+  );
+}
+
+/** Slightly larger logo for compact headers. */
+export function HeaderAppLogo({ className }: { className?: string }) {
+  return (
+    <span
+      className={twMerge(
+        "inline-flex h-8 items-center overflow-visible",
+        className,
+      )}
+    >
+      <AppLogo
+        size="sm"
+        className="origin-left scale-[1.25] transform-gpu"
+      />
+    </span>
   );
 }
